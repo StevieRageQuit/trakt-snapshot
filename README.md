@@ -1,7 +1,7 @@
 # trakt-snapshot
 
 An hourly copy of one Trakt account's watch data, written by a home automation job so that the
-[nuvio-uk-police-catalogues](https://github.com/stegalloway/nuvio-uk-police-catalogues) refresh can see more than
+[nuvio-uk-police-catalogues](https://github.com/StevieRageQuit/nuvio-uk-police-catalogues) refresh can see more than
 the newest 25 items that Trakt's public endpoints return.
 
 The job only reads from Trakt. It checks `/sync/last_activities` at about :45 past each hour, re-reads the lists that
