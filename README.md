@@ -27,3 +27,18 @@ Each data file is:
 
 `manifest.json` is rewritten whenever data changes and at least once a day, so `checked_at` older than about
 26 hours means the job has stopped.
+
+## `snapshot/nuvio_library.json`
+
+A copy of one Nuvio library (profile 1), written by a separate hourly job at about :40. It only reads from Nuvio. It is not
+listed in `manifest.json`.
+
+```json
+{"generated_at": "...", "checked_at": "...", "count": 53, "items": [{"content_id": "tt0000000", "content_type": "series",
+ "name": "...", "status": "...", "added_at": ..., "status_updated_at": ...}]}
+```
+
+- `generated_at`: when the library last changed.
+- `checked_at`: when the job last confirmed the library and wrote this file. The file is rewritten when the library changes
+  and otherwise about once a day, so `checked_at` is normally under 25 hours old. Over 48 hours means the job has stopped.
+- Nothing is committed if a read fails, comes back empty or holds less than half the last count. The last good file stays.
